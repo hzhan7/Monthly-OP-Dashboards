@@ -173,6 +173,7 @@ lpla,2026-07,2026-08-20,"新闻稿 lpla_pr_2026-07.pdf 电头 ""SAN DIEGO – Au
 lpla,2026-08,2026-09-24,"新闻稿 lpla_pr_2026-08.pdf 电头 ""SAN DIEGO – September 24, 2026 –"""
 lpla,2026-09,2026-11-19,"2026-09 是季末月、无独立月报，数据随 2026-10 那期首发；新闻稿 lpla_pr_2026-10.pdf 电头 ""SAN DIEGO – November 19, 2026 –"""
 lpla,2026-10,2026-11-19,"新闻稿 lpla_pr_2026-10.pdf 电头 ""SAN DIEGO – November 19, 2026 –"""
+lpla,2026-11,2026-12-15,"新闻稿 lpla_pr_2026-11.pdf 电头 ""SAN DIEGO – December 15, 2026 –"""
 miax,2026-07,2026-08-05,"MIH_Volume_and_RPC_Report_08052026.pdf 第 2 行 ""Updated on August 5, 2026""（权威）；辅助线索：HTTP Last-Modified Wed, 05 Aug 2026 14:05:35 GMT"
 miax,2026-08,2026-09-04,"MIAX_Key_Stats-August_2026.pdf 第 2 行 ""Updated on September 4, 2026""（权威）；辅助线索：HTTP Last-Modified Thu, 03 Sep 2026 21:00:15 GMT"
 miax,2026-09,2026-10-06,"MIH_Volume_and_RPC_Report_10062026.pdf 第 2 行 ""Updated on October 6, 2026""（权威）；辅助线索：HTTP Last-Modified Mon, 05 Oct 2026 19:54:53 GMT"
@@ -531,11 +532,13 @@ shenhua,2026-07,2026-08-13,披露易 01088 中文版 2026081300624_c.pdf 上载�
 shenhua,2026-08,2026-09-15,披露易 01088 中文版 2026091500444_c.pdf 上载于 15/09/2026 16:57（「2026年8月份主要運營數據公告」）
 shenhua,2026-09,2026-10-14,披露易 01088 中文版 2026101400670_c.pdf 上载于 14/10/2026 17:27（「2026年9月份主要運營數據公告」）
 shenhua,2026-10,2026-11-13,披露易 01088 中文版 2026111300569_c.pdf 上载于 13/11/2026 17:00（「2026年10月份主要運營數據公告」）
+shenhua,2026-11,2026-12-15,披露易 01088 中文版 2026121500489_c.pdf 上载于 15/12/2026 17:00（「2026年11月份主要運營數據公告」）
 spgi,2026-06,2026-07-15,S&P Global Ratings!A22 'Published on 7/15/2026'; S&P Dow Jones Indices!A22 'Published on 7/15/2026'（源文件 S-P-Global-Monthly-Metrics-as-of-June-2026-Published-7-15-2026.xlsx）
 spgi,2026-07,2026-08-17,S&P Global Ratings!A22 'Published on 8/17/2026'; S&P Dow Jones Indices!A22 'Published on 8/17/2026'（源文件 S-P-Global-Monthly-Metrics-as-of-July-2026-Published-8-17-2026.xlsx）
 spgi,2026-08,2026-09-15,S&P Global Ratings!A22 'Published on 9/15/2026'; S&P Dow Jones Indices!A22 'Published on 9/15/2026'（源文件 S-P-Global-Monthly-Metrics-as-of-August-2026-Published-9-15-2026.xlsx）
 spgi,2026-09,2026-10-15,S&P Global Ratings!A22 'Published on 10/15/2026'; S&P Dow Jones Indices!A22 'Published on 10/15/2026'（源文件 S-P-Global-Monthly-Metrics-as-of-September-2026-Published-10-15-2026.xlsx）
 spgi,2026-10,2026-11-16,S&P Global Ratings!A22 'Published on 11/16/2026'; S&P Dow Jones Indices!A22 'Published on 11/16/2026'（源文件 S-P-Global-Monthly-Metrics-as-of-October-2026-Published-11-16-2026.xlsx）
+spgi,2026-11,2026-12-15,S&P Global Ratings!A22 'Published on 12/15/2026'; S&P Dow Jones Indices!A22 'Published on 12/15/2026'（源文件 S-P-Global-Monthly-Metrics-as-of-November-2026-Published-12-15-2026.xlsx）
 tmx,2021-08,2021-09-08,TMX IR 新闻稿 feed 条目「TMX Group Consolidated Trading Statistics - August 2021」的 PressReleaseDate 字段
 tmx,2021-09,2021-10-06,TMX IR 新闻稿 feed 条目「TMX Group Consolidated Trading Statistics - September 2021」的 PressReleaseDate 字段
 tmx,2021-10,2021-11-03,TMX IR 新闻稿 feed 条目「TMX Group Consolidated Trading Statistics - October 2021」的 PressReleaseDate 字段
