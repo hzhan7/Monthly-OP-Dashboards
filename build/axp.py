@@ -1423,7 +1423,10 @@ GLOSSARY = [
     ('Card balances HFI',
      f'8-K 行名 Total Card balances <b>held for investment</b>（持有待投资）—— '
      f'与 held for sale（持有待售、准备出表的那部分）相对的会计分类，是汇总表 '
-     f'Combined 那一行。本页现算的关系：它{_G_HFI}'),
+     f'Combined 那一行。<b>2026 年 11 月那期 8-K 起行名删去 held for investment</b>，'
+     f'只印 Total Card balances，也不再声明持有待售余额不在表内；新旧两版重叠的 '
+     f'2026 年 9、10 月数字完全相同，所以本页接在同一条序列上。'
+     f'本页现算的关系：它{_G_HFI}'),
 
     ('30+ days past due',
      f'逾期 <b>30 天以上</b>的余额占总余额的比例。本页有<b>两条</b>：8-K 的 '

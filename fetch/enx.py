@@ -406,7 +406,8 @@ COLUMN_SPEC = [
        'cash', 1e3, '2012-01', 'athex_adv_cash_etf_adnv_eurbn', '2021-01'),
     # 结构化产品现货（€bn/日，单边）。入库不是为了画图，是为了每月撞恒等式
     # Total ≡ Equities + ETF + Structured（见 _validate），撞得上说明四列一格没错行。
-    # 撞不上也可能是官方工作簿自己不平：2026-08 就是（多 €600），靠 IDENTITY_UPSTREAM_GAPS 逐值登记放行。
+    # 撞不上也可能是官方工作簿自己不平：2026-08（多 €600）、2026-11（结构化产品只给到
+    # 0.01 €m，差 €3,952）就是，靠 IDENTITY_UPSTREAM_GAPS 逐值登记放行。
     _c('adv_cash_structured_adnv_eurbn', S_EQ, (G_CASH, U_TURNOVER),
        'Turnover Structured Products', 'cash', 1e3, '2012-01'),
     # Euronext Clearing 清算的股票交易笔数/手数（千/日，**单边**）。官方标签
@@ -982,6 +983,7 @@ def _validate(data):
          2026-08 主恒等式相对差 2.274e-09，是 Euronext 自己的工作簿里总量比三个分项之和
          多 €600（伴生 latest 工作簿三处独立旁证总量无误）。这类读数不靠放宽 tol 放行，
          只认 IDENTITY_UPSTREAM_GAPS 逐值登记，登记之外照样抛，理由见那张表上面的注释。
+         之后又登记了两格，都是上游把分项取到 0.01 €m：2026-10 雅典、2026-11 主恒等式。
       3. 交易日必须是正数。
     """
     have = [m for m in sorted(data) if data[m][ANCHOR] is not None]
@@ -1170,7 +1172,7 @@ def _write_breaks(series_dir, rows):
 #   说明总量本身没错（2026-08 用的是伴生 latest 工作簿，见下）。拿不出旁证的不平，
 #   正是闸门该拦的那种，不许登记。
 # ⚠ 增删登记时同步改 build/specs/enx.py 页尾注「现货恒等式」那一条 —— 那句读者看得见，
-#   里面点名了 2026-08 这个例外；只改这里，页面上就印着一句跟闸门对不上的话。
+#   里面逐条点名了登记过的例外；只改这里，页面上就印着一句跟闸门对不上的话。
 IDENTITY_UPSTREAM_GAPS = {
     ('2026-08', 'adv_cash_adnv_eurbn'): {
         # hist 'Equity Markets' R186（Period 2026-08-01）的原始单元格，单位 €m 月合计：
@@ -1235,6 +1237,35 @@ IDENTITY_UPSTREAM_GAPS = {
         #      hist 雅典笔数（双边）− 2 ×（主板 + 监管板 + ETF 笔数）= 2 × EN.A. 笔数，
         #      9 月 2 × 4,372、10 月 2 × 5,858。
         #   对页面无影响：€304.25 ÷ 22 = €13.83/日，雅典现货 ADV 线按 0.01 €bn 显示。
+    },
+    ('2026-11', 'adv_cash_adnv_eurbn'): {
+        # hist 'Equity Markets' R189（Period 2026-11-01）的原始单元格，单位 €m 月合计：
+        #   C6  Total Turnover                 330562.6454038     ← 全精度
+        #   C8  Turnover Equities              295550.4002083     ← 全精度
+        #   C10 Turnover ETF                    31722.91914733    ← 全精度
+        #   C12 Turnover Structured Products     3289.33          ← 只给到 0.01 €m（此前各月是全精度）
+        #   C3  Nb of trading days                 21
+        # 差额方向同 2026-10 雅典那条：分项之和比 Total 多。
+        'unit': '€m 月合计',
+        'days': 21,
+        'total': 330562.6454038,
+        'parts_sum': 330562.64935563,        # C8 + C10 + C12，按此顺序浮点相加
+        'gap': '-€3,951.83（Decimal 精确差 -0.00395183 €m）',
+        'rel': 1.1954859488416753e-08,       # _identity 实际比的 ADV 空间（÷21÷1000）的值
+        'hist_sha256':
+            'c023571f3e2efed1238d500a6c09e8d465011fb5b7c226a0acd2114e97f92a11',
+        # ↑ 226,505 B，Last-Modified: Mon, 07 Dec 2026 16:30:12 GMT（12-23 活网重取仍是这一版）
+        #
+        # 为什么认定是上游取整、不是我们读错（2026-12-23 活网重取两份官方文件实测；伴生 latest
+        # 46,942 B，Last-Modified 07 Dec 2026 16:30:05 GMT，sha256 50007a50…）：
+        #   ① latest Equity Markets R13C2「Total Cash Market」2026-11 = 330562.6454038，
+        #      与 hist C6 逐位相等。
+        #   ② latest R14C2 官方自算「ADV Cash Market」= 15741.078352561904 = 总量 ÷ 21，逐位相等。
+        #   ③ latest R13C7「Q4 2026」= 645317.65917759 = hist 10 月 + 11 月总量，逐位相等；
+        #      拿分项之和去加是 645317.66312942，对不上。
+        #   ④ 总量 − 股票 − ETF = 3289.32604817 €m，取两位正是 C12 的 3289.33；差额 €3,951.83
+        #      落在两位小数取整的 ±€5,000 之内。⇒ Total 无误，被取整的是结构化产品那一格。
+        #   对页面无影响：€3,951.83 ÷ 21 = €188.18/日，现货 ADV 线按 0.1 €bn 显示。
     },
 }
 

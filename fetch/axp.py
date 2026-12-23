@@ -340,7 +340,14 @@ _ROW_MAP = [
     (r'^average (card balances|loans)$', 'avg_bal'),
     (r'^net write-off rate', 'nwo'),
 ]
-_TOTAL_HFI = r'^total card (balances|member loans) held for investment'
+# 合计行。2026-10 期（2026-11-16 那份 8-K）及以前印「… held for investment – U.S. Consumer and
+# U.S. Small Business」；2026-11 期（2026-12-15，0000004962-26-000454）起删掉 held for investment，
+# 引言里「held for sale 的余额不在表内」那句同时删了。认定只是改措辞、不是换口径：两版重叠的
+# 2026-10 / 2026-09 合计都是 163.2 / 160.9，两段余额也逐格相同。所以两种写法写进同一列。
+# 不带 held for investment 时必须带「– U.S. Consumer and U.S. Small Business」后缀 —— 两段各自
+# 也有一行光秃秃的「Total Card balances」，那是 _ROW_MAP 的 total_bal，不能认成合计。
+_TOTAL_HFI = (r'^total card (balances|member loans)'
+              r'( held for investment|\s*[–—-]\s*u\.s\. consumer and u\.s\. small business)')
 
 
 def parse_8k_table(html_bytes):
